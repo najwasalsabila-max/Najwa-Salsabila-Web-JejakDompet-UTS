@@ -1,0 +1,246 @@
+:root {
+    /* Perubahan Tema Warna Ke Maroon, Soft Blue, Gold, Cokelat, Broken White, dan Maroon Gelap */
+    --color-maroon: #7a0c41;          /* Maroon (Warna utama untuk teks tebal, judul, tabel, dan elemen aktif) */
+    --color-blue: #e9fafb;           /* Soft blue (Warna latar belakang dasar komponen) */
+    --color-beige-dark: #D4A373;      /* Gold Aksen (Untuk border tipis, garis pembatas, dan transisi elemen) */
+    --color-cholate: #83590c;         /* Cokelat (Aksen warna ikon, variasi badge, atau tagline) */
+    --color-white: #fffcf8;           /* Broken White (Warna background kartu, welcome-box, dan header yang hangat & lembut) */
+    --color-dark-maroon: #4a0525;     /* Maroon Gelap (Untuk efek hover tombol utama agar tetap senada) */
+}
+
+body {
+    /* Menambahkan foto background dengan lapisan Soft blue (opacity 85%) */
+    background-image: linear-gradient(rgba(224, 243, 236, 0.714), rgba(248, 240, 234, 0.85)), url('gmbr economics.jpg');
+    
+    /* Mengatur agar gambar memenuhi layar, posisinya pas di tengah, dan tidak berulang */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Memastikan background tidak ikut bergeser saat di-scroll */
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+    margin: 0;
+}
+
+/* Navigasi Header */
+.header-nav {
+    background-color: var(--color-white);
+    border-bottom: 2px solid var(--color-beige-dark);
+}
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--color-maroon);
+}
+.logo-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-maroon);
+    line-height: 1.1;
+}
+.logo-tagline {
+    font-size: 11px;
+    color: var(--color-cholate); /* Diperbaiki: Menggunakan variabel --color-cholate */
+    font-weight: 500;
+}
+
+/* Lingkaran Tombol Notifikasi */
+.icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--color-maroon);
+    transition: background-color 0.2s ease;
+}
+.icon-circle:hover {
+    background-color: rgba(122, 12, 65, 0.08); /* Diperbaiki: Efek hover berbasis warna Maroon */
+}
+
+/* Komponen Lingkaran Profil yang Bisa Ditekan */
+.profile-click-zone {
+    padding: 4px 12px 4px 4px;
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
+}
+.profile-click-zone:hover {
+    background-color: rgba(122, 12, 65, 0.06); /* Diperbaiki: Efek hover berbasis warna Maroon */
+}
+.profile-click-zone::after {
+    display: inline-block;
+    margin-left: 0.45em;
+    vertical-align: 0.254em;
+    content: "";
+    border-top: 0.3em solid var(--color-maroon);
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+}
+
+.profile-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-maroon);
+    font-size: 18px;
+    color: #FFFFFF; /* Menggunakan putih murni agar teks inisial di dalam avatar tetap terbaca kontras */
+}
+
+/* Desain Item Menu Dropdown */
+.dropdown-menu-item:hover {
+    background-color: var(--color-blue); /* Diperbaiki: Menggunakan variabel --color-blue */
+    color: var(--color-maroon);
+}
+.account-switch-item {
+    font-size: 13px;
+    border-left: 3px solid transparent;
+}
+.account-switch-item:hover {
+    border-left: 3px solid var(--color-maroon);
+    background-color: rgba(122, 12, 65, 0.04); /* Diperbaiki: Efek hover berbasis warna Maroon */
+}
+
+/* Tab Menu Navigasi */
+.main-nav-container {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-beige-dark);
+}
+.main-tabs .nav-item .nav-link {
+    color: #555555;
+    font-weight: 600;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 14px 8px;
+    border-radius: 0;
+}
+.main-tabs .nav-item .nav-link.active {
+    color: var(--color-maroon) !important;
+    font-weight: 700;
+    border-bottom: 3px solid var(--color-maroon);
+    background: transparent;
+}
+
+/* Elemen Kartu & Dasbor */
+.welcome-box {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-beige-dark);
+    border-radius: 12px;
+}
+.text-midnight {
+    color: var(--color-maroon) !important;
+}
+.month-filter {
+    border: 1px solid var(--color-maroon);
+    color: var(--color-maroon);
+    font-weight: 600;
+}
+.card-custom {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-beige-dark);
+    border-radius: 12px;
+}
+.bullet-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--color-maroon);
+    font-size: 14px;
+}
+
+/* Tombol Aksi */
+.btn-midnight {
+    background-color: var(--color-maroon); /* Tombol utama warna Maroon kokoh */
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+}
+.btn-midnight:hover {
+    background-color: var(--color-dark-maroon); /* Diperbaiki: Menggunakan variabel --color-dark-maroon */
+    color: #FFFFFF;
+}
+.btn-outline-midnight {
+    border: 1px solid var(--color-maroon);
+    color: var(--color-maroon);
+    font-weight: 600;
+    border-radius: 8px;
+    background-color: transparent;
+}
+.btn-outline-midnight:hover {
+    background-color: var(--color-maroon);
+    color: #FFFFFF;
+}
+
+/* Komponen Lingkaran Kategori */
+.cat-badge-item {
+    text-align: center;
+    min-width: 85px;
+}
+.cat-badge-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--color-maroon);
+    background-color: var(--color-blue); /* Diperbaiki: Menggunakan variabel --color-blue */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px auto;
+    font-size: 20px;
+    color: var(--color-cholate); /* Diperbaiki: Menggunakan variabel --color-cholate */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Lingkaran Statistik */
+.circle-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(212, 163, 115, 0.15); /* Menggunakan basis warna Gold lembut transparan */
+    color: var(--color-maroon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Kartu Catatan */
+.note-box {
+    border: 1px solid var(--color-beige-dark);
+    border-radius: 10px;
+    background-color: var(--color-white);
+    padding: 18px;
+}
+.note-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-maroon);
+}
+.note-body {
+    font-size: 14px;
+    color: #444444;
+}
+.note-date {
+    font-size: 12px;
+    color: #777777;
+}
+
+.table-header-fill {
+    background-color: var(--color-maroon) !important;
+    color: #FFFFFF !important;
+}
+.bg-beige {
+    background-color: var(--color-blue) !important; /* Diperbaiki: Menggunakan variabel --color-blue */
+}
+.bg-light-beige {
+    background-color: var(--color-blue) !important; /* Diperbaiki: Menggunakan variabel --color-blue */
+}
+.footer-container {
+    background-color: var(--color-white);
+    font-size: 13px;
+}
+.footer-links a {
+    color: var(--color-maroon);
+    text-decoration: none;
+}

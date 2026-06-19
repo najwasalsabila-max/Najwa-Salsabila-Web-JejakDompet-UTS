@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Dompet - Kelola uang, hidup tenang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="patch.css">
+</head>
+<body>
+
+    <header class="navbar navbar-expand-lg sticky-top header-nav">
+        <div class="container py-2">
+            <div class="d-flex align-items-center">
+                <div class="logo-icon me-2 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-wallet2 text-white fs-5"></i>
+                </div>
+                <div>
+                    <h1 class="logo-title m-0">Jejak Dompet</h1>
+                    <p class="logo-tagline m-0">Kelola uang, hidup tenang</p>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-center ms-auto header-right gap-2">
+                <div class="icon-circle d-flex align-items-center justify-content-center" role="button" title="Notifikasi">
+                    <i class="bi bi-bell-fill text-navy small"></i>
+                </div>
+                
+                <div class="dropdown">
+                    <div class="profile-click-zone d-flex align-items-center gap-2 dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" role="button">
+                        <div class="profile-avatar-circle d-flex align-items-center justify-content-center">
+                            <i class="bi bi-person-fill text-white"></i>
+                        </div>
+                        <span class="fw-bold text-navy d-none d-sm-inline" id="current-profile-name">Hai, Rantau!</span>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="profileDropdown" style="min-width: 230px;">
+                        <li class="px-3 py-2 border-bottom bg-light-beige">
+                            <div class="fw-bold text-navy" id="active-user-title">Anak Rantau</div>
+                        </li>
+                        
+                        <div id="other-accounts-list"></div>
+                        
+                        <li><a class="dropdown-item py-2 fw-semibold text-midnight" href="#" data-bs-toggle="modal" data-bs-target="#modalBuatAkun"><i class="bi bi-person-plus-fill me-2 text-midnight"></i> Tambah Akun Baru</a></li>
+                        <li><hr class="dropdown-divider m-0"></li>
+                        <li><a class="dropdown-item py-2 text-danger" href="#" id="btn-logout"><i class="bi bi-box-arrow-right me-2"></i> Keluar Aplikasi</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav-container">
+        <div class="container">
+            <ul class="nav nav-justified main-tabs" id="mainTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-content" type="button" role="tab">Home</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pengeluaran-tab" data-bs-toggle="tab" data-bs-target="#pengeluaran-content" type="button" role="tab">Pengeluaran</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pemasukan-tab" data-bs-toggle="tab" data-bs-target="#pemasukan-content" type="button" role="tab">Pemasukan</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="kategori-tab" data-bs-toggle="tab" data-bs-target="#kategori-content" type="button" role="tab">Kategori</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="catatan-tab" data-bs-toggle="tab" data-bs-target="#catatan-content" type="button" role="tab">Catatan</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container my-4 container-main">
+        <div class="tab-content" id="mainTabContent">
+            
+            <div class="tab-pane fade show active" id="home-content" role="tabpanel">
+                <div class="welcome-box p-4 mb-4 d-flex justify-content-between align-items-md-center flex-column flex-md-row gap-3">
+                    <div>
+                        <h2 class="fw-bold text-midnight mb-1">Halo, <span class="user-greeting-name">Anak Rantau</span>!</h2>
+                        <p class="mb-0 text-muted">Yuk, kelola keuanganmu dengan bijak.</p>
+                    </div>
+                    <div class="d-flex flex-column gap-2 align-items-md-end">
+                        <select class="form-select month-filter w-auto">
+                            <option selected>Bulan</option>
+                            <option>Januari</option>
+                            <option>Februari</option>
+                            <option>Maret</option>
+                            <option>April</option>
+                            <option>Mei</option>
+                            <option>Juni</option>
+                            <option>Juli</option>
+                            <option>Agustus</option>
+                            <option>September</option>
+                            <option>Oktober</option>
+                            <option>November</option>
+                            <option>Desember</option>
+                        </select>
+                        <button class="btn btn-midnight btn-sm trigger-tab-go" data-target-tab="pengeluaran-tab"><i class="bi bi-plus-lg me-1"></i> Tambah Pengeluaran</button>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-body p-4">
+                        <div class="list-summary-item d-flex align-items-center py-2 border-bottom">
+                            <div class="bullet-circle me-3 d-flex align-items-center justify-content-center"><i class="bi bi-arrow-down-left text-navy"></i></div>
+                            <span class="flex-grow-1 fw-semibold">Pemasukan Bulan Ini</span>
+                            <span class="fw-bold text-midnight" id="home-total-pemasukan">Rp 0</span>
+                        </div>
+                        <div class="list-summary-item d-flex align-items-center py-2 border-bottom">
+                            <div class="bullet-circle me-3 d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-right text-navy"></i></div>
+                            <span class="flex-grow-1 fw-semibold">Total Pengeluaran</span>
+                            <span class="fw-bold text-danger" id="home-total-pengeluaran">Rp 0</span>
+                        </div>
+                        <div class="list-summary-item d-flex align-items-center py-2 border-bottom">
+                            <div class="bullet-circle me-3 d-flex align-items-center justify-content-center"><i class="bi bi-cash-stack text-navy"></i></div>
+                            <span class="flex-grow-1 fw-semibold">Sisa Uang</span>
+                            <span class="fw-bold text-success" id="home-sisa-uang">Rp 0</span>
+                        </div>
+                        <div class="list-summary-item d-flex align-items-center py-2">
+                            <div class="bullet-circle me-3 d-flex align-items-center justify-content-center"><i class="bi bi-calendar-check text-navy"></i></div>
+                            <span class="flex-grow-1 fw-semibold">Rata-rata / Hari</span>
+                            <span class="fw-bold text-navy" id="home-rata-hari">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Ringkasan Per Kategori</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4 pt-2" id="home-kategori-list"></div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold m-0 text-navy">Pengeluaran per Hari</h5>
+                    </div>
+                    <div class="card-body px-4 pb-2 pt-1">
+                        <div class="table-responsive">
+                            <table class="table table-borderless align-middle table-summary-view">
+                                <thead>
+                                    <tr class="border-bottom text-muted">
+                                        <th>Tanggal</th>
+                                        <th>Pengeluaran</th>
+                                        <th class="text-end">Jumlah</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="home-pengeluaran-hari-list"></tbody>
+                            </table>
+                        </div>
+                        <div class="text-end mt-2">
+                            <a href="#" class="text-decoration-none fw-bold text-midnight trigger-tab-go" data-target-tab="pengeluaran-tab">Lihat semua <i class="bi bi-chevron-right small"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="card card-custom h-100">
+                            <div class="card-header bg-transparent pt-3 px-4 border-0">
+                                <h5 class="fw-bold m-0 text-navy">Pengeluaran Terakhir</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-1" id="home-pengeluaran-terakhir-list"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="card card-custom flex-grow-1">
+                            <div class="card-header bg-transparent pt-3 px-4 border-0">
+                                <h5 class="fw-bold m-0 text-navy">Catatan Bulan Ini</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-1 d-flex flex-column justify-content-between" id="home-catatan-box">
+                                <p class="text-muted mb-3" id="home-catatan-text">Belum ada catatan keuangan.</p>
+                                <div class="text-center mt-auto">
+                                    <button class="btn btn-outline-midnight btn-sm w-100 trigger-tab-go" data-target-tab="catatan-tab"><i class="bi bi-plus-lg me-1"></i> Tambah Catatan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-custom flex-grow-1">
+                            <div class="card-header bg-transparent pt-3 px-4 border-0">
+                                <h5 class="fw-bold m-0 text-navy">Riwayat Pemasukan</h5>
+                            </div>
+                            <div class="card-body px-4 pb-3 pt-1 d-flex flex-column justify-content-between">
+                                <div id="home-riwayat-pemasukan-list"></div>
+                                <div class="text-end mt-2">
+                                    <a href="#" class="text-decoration-none fw-bold text-midnight trigger-tab-go" data-target-tab="pemasukan-tab">Lihat semua <i class="bi bi-chevron-right small"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pengeluaran-content" role="tabpanel">
+                <div class="welcome-box p-4 mb-4 d-flex justify-content-between align-items-md-center flex-column flex-md-row gap-3">
+                    <div>
+                        <h2 class="fw-bold text-midnight mb-1">Pengeluaran</h2>
+                        <p class="mb-0 text-muted">Catat setiap pengeluaranmu agar keuangan tetap terkontrol.</p>
+                    </div>
+                    <div>
+                        <select class="form-select month-filter w-auto">
+                            <option selected>Bulan</option>
+                            <option>Januari</option>
+                            <option>Februari</option>
+                            <option>Maret</option>
+                            <option>April</option>
+                            <option>Mei</option>
+                            <option>Juni</option>
+                            <option>Juli</option>
+                            <option>Agustus</option>
+                            <option>September</option>
+                            <option>Oktober</option>
+                            <option>November</option>
+                            <option>Desember</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Tambah Pengeluaran</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="form-pengeluaran">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Tanggal</label>
+                                    <input type="date" class="form-control" id="pengeluaran-tanggal" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Deskripsi</label>
+                                    <input type="text" class="form-control" id="pengeluaran-deskripsi" placeholder="Contoh: Makan Siang, Kopi, Transportasi" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Kategori</label>
+                                    <select class="form-select" id="pengeluaran-kategori" required></select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Jumlah</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-beige border-end-0">Rp</span>
+                                        <input type="number" class="form-control border-start-0" id="pengeluaran-jumlah" placeholder="Nominal" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button type="submit" class="btn btn-midnight"><i class="bi bi-plus-lg me-1"></i> Simpan Pengeluaran</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Kategori Pengeluaran</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center flex-wrap gap-4 justify-content-between">
+                            <div class="d-flex flex-wrap gap-4 align-items-center" id="pengeluaran-kategori-badges"></div>
+                            <button class="btn btn-outline-midnight trigger-tab-go" data-target-tab="home-tab">Lihat Ringkasan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Daftar Pengeluaran</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4 pt-1">
+                        <div class="table-responsive">
+                            <table class="table align-middle table-custom-data">
+                                <thead>
+                                    <tr class="table-header-fill text-white">
+                                        <th>Tanggal</th>
+                                        <th>Deskripsi</th>
+                                        <th>Kategori</th>
+                                        <th>Jumlah</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-pengeluaran-body"></tbody>
+                                <tfoot>
+                                    <tr class="fw-bold border-top table-light-beige">
+                                        <td colspan="3" class="text-navy">Total Pengeluaran</td>
+                                        <td colspan="2" class="text-danger" id="tabel-total-pengeluaran">Rp 0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pemasukan-content" role="tabpanel">
+                <div class="welcome-box p-4 mb-4 d-flex justify-content-between align-items-md-center flex-column flex-md-row gap-3">
+                    <div>
+                        <h2 class="fw-bold text-midnight mb-1">Pemasukan</h2>
+                        <p class="mb-0 text-muted">Catat setiap pemasukanmu agar keuangan tetap terkendali.</p>
+                    </div>
+                    <div>
+                        <select class="form-select month-filter w-auto">
+                            <option selected>Bulan</option>
+                            <option>Januari</option>
+                            <option>Februari</option>
+                            <option>Maret</option>
+                            <option>April</option>
+                            <option>Mei</option>
+                            <option>Juni</option>
+                            <option>Juli</option>
+                            <option>Agustus</option>
+                            <option>September</option>
+                            <option>Oktober</option>
+                            <option>November</option>
+                            <option>Desember</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Tambah Pemasukan</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="form-pemasukan">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Tanggal</label>
+                                    <input type="date" class="form-control" id="pemasukan-tanggal" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sumber Pemasukan</label>
+                                    <input type="text" class="form-control" id="pemasukan-sumber" placeholder="Contoh: Gaji part time, Kiriman orang tua, Uang saku" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Deskripsi (opsional)</label>
+                                    <input type="text" class="form-control" id="pemasukan-deskripsi" placeholder="Contoh: Uang saku bulanan" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Jumlah</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-beige border-end-0">Rp</span>
+                                        <input type="number" class="form-control border-start-0" id="pemasukan-jumlah" placeholder="Nominal" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button type="submit" class="btn btn-midnight"><i class="bi bi-plus-lg me-1"></i> Simpan Pemasukan</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Ringkasan Pemasukan</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4 text-center">
+                            <div class="col-6 col-md-3">
+                                <div class="circle-stat-icon mx-auto mb-2"><i class="bi bi-graph-up-arrow"></i></div>
+                                <div class="text-muted small">Total Dana</div>
+                                <div class="fw-bold text-navy" id="ringkasan-total-pemasukan">Rp 0</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="circle-stat-icon mx-auto mb-2"><i class="bi bi-star-fill"></i></div>
+                                <div class="text-muted small">Tertinggi</div>
+                                <div class="fw-bold text-success" id="ringkasan-tertinggi-pemasukan">Rp 0</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="circle-stat-icon mx-auto mb-2"><i class="bi bi-pie-chart-fill"></i></div>
+                                <div class="text-muted small">Rata-rata</div>
+                                <div class="fw-bold text-midnight" id="ringkasan-rata-pemasukan">Rp 0</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="circle-stat-icon mx-auto mb-2"><i class="bi bi-lightning-fill"></i></div>
+                                <div class="text-muted small">Jumlah Transaksi</div>
+                                <div class="fw-bold text-secondary" id="ringkasan-transaksi-pemasukan">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Daftar Transaksi Masuk</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4 pt-1">
+                        <div class="table-responsive">
+                            <table class="table align-middle table-custom-data">
+                                <thead>
+                                    <tr class="table-header-fill text-white">
+                                        <th>Tanggal</th>
+                                        <th>Sumber</th>
+                                        <th>Keterangan</th>
+                                        <th>Jumlah</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-pemasukan-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="kategori-content" role="tabpanel">
+                <div class="welcome-box p-4 mb-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="fw-bold text-midnight mb-1">Kategori</h2>
+                        <p class="mb-0 text-muted">Kelola kategori pengeluaranmu agar lebih teratur.</p>
+                    </div>
+                    <button class="btn btn-midnight" data-bs-toggle="modal" data-bs-target="#modalKategori"><i class="bi bi-plus-lg me-1"></i> Tambah Kategori</button>
+                </div>
+                <div class="card card-custom mb-4">
+                    <div class="card-header bg-transparent pt-3 px-4 border-0">
+                        <h5 class="fw-bold m-0 text-navy">Daftar Kategori</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4 pt-1">
+                        <div class="table-responsive">
+                            <table class="table align-middle table-custom-data">
+                                <thead>
+                                    <tr class="border-bottom text-muted">
+                                        <th style="width: 15%">No</th>
+                                        <th style="width: 50%">Nama Kategori</th>
+                                        <th style="width: 20%">Ikon</th>
+                                        <th style="width: 15%" class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-kategori-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="catatan-content" role="tabpanel">
+                <div class="welcome-box p-4 mb-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="fw-bold text-midnight mb-1">Catatan</h2>
+                        <p class="mb-0 text-muted">Tulis catatan penting tentang keuanganmu atau hal-hal yang perlu diingat.</p>
+                    </div>
+                    <button class="btn btn-midnight" data-bs-toggle="modal" data-bs-target="#modalCatatan"><i class="bi bi-plus-lg me-1"></i> Buat Catatan</button>
+                </div>
+                <div class="row g-4" id="catatan-grid-container"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal fade" id="modalBuatAkun" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-midnight text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-person-plus me-2"></i>Buat Akun Profil Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-buat-akun">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Lengkap Pemilik Akun</label>
+                            <input type="text" class="form-control" id="akun-nama">
+                        </div>
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle me-1"></i> Akun baru yang Anda buat akan langsung ditambahkan ke pilihan profil di kanan atas.
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light-beige">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-midnight">Daftarkan Akun</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalKategori" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-midnight text-white">
+                    <h5 class="modal-title fw-bold">Tambah Kategori Kontrol</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-kategori">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Kategori</label>
+                            <input type="text" class="form-control" id="kategori-nama" required placeholder="Misal: Makanan & Minuman">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Lambang Ikon Visual</label>
+                            <select class="form-select" id="kategori-ikon" required>
+                                <option value="bi-egg-fried">🍳 Makanan & Minuman
+                                <option value="bi-bus-front">🚌 Transportasi</option
+                                <option value="bi-cart-fill">🛒 Belanja</option>
+                                <option value="bi-film">🎬 Hiburan</option>
+                                <option value="bi-three-dots">💬 Lainnya</option>
+                                <option value="bi-heart-pulse-fill">❤️ Medis / Kesehatan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light-beige">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-midnight">Simpan Kategori</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCatatan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-midnight text-white">
+                    <h5 class="modal-title fw-bold">Tulis catatan Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-catatan">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Topik Catatan</label>
+                            <input type="text" class="form-control" id="catatan-judul" required placeholder="Evaluasi Bulanan">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Isi Tulisan</label>
+                            <textarea class="form-control" id="catatan-isi" rows="4" required placeholder="Tulis rencana belanja di sini..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light-beige">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Kembali</button>
+                        <button type="submit" class="btn btn-midnight">Simpan Catatan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-container text-center mt-5 py-3 border-top">
+        <div class="container">
+            <div class="footer-links mb-2 d-flex flex-wrap justify-content-center gap-2 gap-md-3">
+                <span class="fw-bold text-navy">Jejak Dompet</span>
+                <span class="text-muted">|</span>
+                <span class="text-muted">&copy; 2026 JejakDompet. All rights reserved.</span>
+                <span class="text-muted">|</span>
+                <a href="#">Tentang Kami</a>
+                <span class="text-muted">|</span>
+                <a href="#">Kebijakan Privasi</a>
+                <span class="text-muted">|</span>
+                <a href="#">Syarat & Ketentuan</a>
+                <span class="text-muted">|</span>
+                <a href="https://wa.me/6281260284014?text=Halo%20Jejak%20Dompet,%20saya%20bisa%20dibantu?" target="_blank">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="patch.js"></script>
+</body>
+</html>

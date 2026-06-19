@@ -1,5 +1,4 @@
 :root {
-    /* Perubahan Tema Warna Ke Maroon, Soft Blue, Gold, Cokelat, Broken White, dan Maroon Gelap */
     --color-maroon: #7a0c41;          /* Maroon (Warna utama untuk teks tebal, judul, tabel, dan elemen aktif) */
     --color-blue: #e9fafb;           /* Soft blue (Warna latar belakang dasar komponen) */
     --color-beige-dark: #D4A373;      /* Gold Aksen (Untuk border tipis, garis pembatas, dan transisi elemen) */
@@ -42,7 +41,7 @@ body {
 }
 .logo-tagline {
     font-size: 11px;
-    color: var(--color-cholate); /* Diperbaiki: Menggunakan variabel --color-cholate */
+    color: var(--color-cholate); /* Menggunakan variabel --color-cholate */
     font-weight: 500;
 }
 
@@ -55,7 +54,7 @@ body {
     transition: background-color 0.2s ease;
 }
 .icon-circle:hover {
-    background-color: rgba(122, 12, 65, 0.08); /* Diperbaiki: Efek hover berbasis warna Maroon */
+    background-color: rgba(122, 12, 65, 0.08); /* Efek hover berbasis warna Maroon */
 }
 
 /* Komponen Lingkaran Profil yang Bisa Ditekan */
@@ -65,7 +64,7 @@ body {
     transition: background-color 0.2s ease;
 }
 .profile-click-zone:hover {
-    background-color: rgba(122, 12, 65, 0.06); /* Diperbaiki: Efek hover berbasis warna Maroon */
+    background-color: rgba(122, 12, 65, 0.06); /* Efek hover berbasis warna Maroon */
 }
 .profile-click-zone::after {
     display: inline-block;
@@ -89,7 +88,7 @@ body {
 
 /* Desain Item Menu Dropdown */
 .dropdown-menu-item:hover {
-    background-color: var(--color-blue); /* Diperbaiki: Menggunakan variabel --color-blue */
+    background-color: var(--color-blue); /* Menggunakan variabel --color-blue */
     color: var(--color-maroon);
 }
 .account-switch-item {
@@ -98,7 +97,7 @@ body {
 }
 .account-switch-item:hover {
     border-left: 3px solid var(--color-maroon);
-    background-color: rgba(122, 12, 65, 0.04); /* Diperbaiki: Efek hover berbasis warna Maroon */
+    background-color: rgba(122, 12, 65, 0.04); /* Efek hover berbasis warna Maroon */
 }
 
 /* Tab Menu Navigasi */
@@ -157,7 +156,7 @@ body {
     border: none;
 }
 .btn-midnight:hover {
-    background-color: var(--color-dark-maroon); /* Diperbaiki: Menggunakan variabel --color-dark-maroon */
+    background-color: var(--color-dark-maroon); /* Menggunakan variabel --color-dark-maroon */
     color: #FFFFFF;
 }
 .btn-outline-midnight {
@@ -182,13 +181,13 @@ body {
     height: 52px;
     border-radius: 50%;
     border: 2px solid var(--color-maroon);
-    background-color: var(--color-blue); /* Diperbaiki: Menggunakan variabel --color-blue */
+    background-color: var(--color-blue); /* Menggunakan variabel --color-blue */
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 6px auto;
     font-size: 20px;
-    color: var(--color-cholate); /* Diperbaiki: Menggunakan variabel --color-cholate */
+    color: var(--color-cholate); /* Menggunakan variabel --color-cholate */
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
@@ -231,10 +230,10 @@ body {
     color: #FFFFFF !important;
 }
 .bg-beige {
-    background-color: var(--color-blue) !important; /* Diperbaiki: Menggunakan variabel --color-blue */
+    background-color: var(--color-blue) !important; /* Menggunakan variabel --color-blue */
 }
 .bg-light-beige {
-    background-color: var(--color-blue) !important; /* Diperbaiki: Menggunakan variabel --color-blue */
+    background-color: var(--color-blue) !important; /* Menggunakan variabel --color-blue */
 }
 .footer-container {
     background-color: var(--color-white);
